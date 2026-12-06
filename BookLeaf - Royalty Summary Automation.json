@@ -3,23 +3,6 @@
   "nodes": [
     {
       "parameters": {
-        "httpMethod": "POST",
-        "path": "bookleaf/royalty-summary",
-        "responseMode": "=responseNode",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2.2,
-      "position": [
-        -656,
-        -16
-      ],
-      "id": "f74b6fc4-b675-4af7-a0fd-ee422655a1a7",
-      "name": "Webhook",
-      "webhookId": "70f24d6c-b4d0-4784-8ad2-7c7c6820c9da"
-    },
-    {
-      "parameters": {
         "modelId": {
           "__rl": true,
           "value": "models/gemini-3.1-flash-lite",
@@ -43,15 +26,16 @@
       "type": "@n8n/n8n-nodes-langchain.googleGemini",
       "typeVersion": 1.2,
       "position": [
-        -208,
-        -16
+        592,
+        160
       ],
-      "id": "42407f77-ddef-4cb6-80ff-cb6305d71400",
+      "id": "338efd99-90c0-4c31-8cb7-7461ef691385",
       "name": "Generate Royalty Email - Gemini",
       "credentials": {
         "googlePalmApi": {
-          "id": "kyx1fSeUfNpzk6Xf",
-          "name": "Google Gemini(PaLM) Api account"
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
         }
       }
     },
@@ -62,10 +46,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -480,
-        -16
+        320,
+        160
       ],
-      "id": "24adf643-ebff-4b16-a42d-d5518484bbba",
+      "id": "5661a638-7388-404b-9708-90f5d0ddfc9f",
       "name": "Validate & Normalize Input"
     },
     {
@@ -75,10 +59,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -336,
-        -16
+        464,
+        160
       ],
-      "id": "f9fa6bfc-273a-44a6-9665-d03a03eab84a",
+      "id": "0d9dc749-3e1c-4c00-a0cd-521d66268e0d",
       "name": "Calculate Royalty Summary"
     },
     {
@@ -88,10 +72,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        112,
-        -16
+        912,
+        160
       ],
-      "id": "272c992b-d04f-4dcc-9c37-1cdbee6eaad2",
+      "id": "77b3f263-a89d-400c-8685-86609da652c2",
       "name": "Prepare NotificationLog PATCH"
     },
     {
@@ -105,26 +89,41 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
       "position": [
-        304,
-        -32
+        1104,
+        144
       ],
-      "id": "f677c53d-932c-4bf9-a57d-3a8ce055ac6c",
+      "id": "d1cd3175-955b-43ea-b5e6-06cea4e51892",
       "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "bookleaf/royalty-summary",
+        "authentication": "headerAuth",
+        "responseMode": "=responseNode",
+        "options": {
+          "allowedOrigins": "https://tutorial-73818.bubbleapps.io"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        144,
+        160
+      ],
+      "id": "3a6deb81-0180-4e15-9693-8655c0add53c",
+      "name": "Webhook1",
+      "webhookId": "4ce20d40-cc86-43f7-b512-a36bd5381c76",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "x4ebPEKh1EIA4feO",
+          "name": "Header Auth account"
+        }
+      }
     }
   ],
   "pinData": {},
   "connections": {
-    "Webhook": {
-      "main": [
-        [
-          {
-            "node": "Validate & Normalize Input",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Generate Royalty Email - Gemini": {
       "main": [
         [
@@ -168,19 +167,33 @@
           }
         ]
       ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Validate & Normalize Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
-    "binaryMode": "separate"
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
   },
-  "versionId": "813f28d2-2f29-4664-8c7e-22f84807e6c6",
+  "versionId": "ee73c4b5-90fe-47e7-9c41-82da99ce3625",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "d96b2cdb9a07648c369e1cbfeb75ae413b73184cee685d4b57f16e82d0ea5b2c"
+    "instanceId": "91feb3a360417f9674acb66a876952d5c3ea0827f63c10e6a4440d3fe375905f"
   },
   "nodeGroups": [],
-  "id": "1EVYFZULCecVhC56",
+  "id": "KcHX19gahd1b70wy",
   "tags": []
 }
